@@ -29,7 +29,7 @@ h2{font-size:1rem;margin:0}#meta{color:#1b5a72;font-weight:700;font-size:.84rem;
 footer{font-size:.72rem;color:#4c6576}
 @media(min-width:761px){.shell{height:100svh}}
 @media(max-width:760px){.shell{grid-template-rows:auto auto auto auto minmax(0,1fr) auto}.work{grid-template-columns:1fr}.view{min-height:clamp(300px,55svh,600px)}
-nav{display:grid;grid-template-columns:repeat(3,1fr)}nav button{font-size:.82rem;padding:4px 2px}}
+nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}nav::-webkit-scrollbar{display:none}nav button{flex:none;white-space:nowrap;font-size:.8rem;padding:4px 12px;min-height:40px}}
 </style>
 <style>.oc-chrome{background:#fff3c4;border:2px solid #d08424;border-radius:12px;padding:8px 12px;margin:8px;display:flex;flex-direction:column;gap:3px;font-family:system-ui,sans-serif;color:#132c43}.oc-chrome b{font-size:clamp(1.6rem,7vw,2.6rem);line-height:1.05;letter-spacing:.02em;color:#7a2e00}.oc-chrome span{font-size:.86rem;line-height:1.3}#oc-offline{font-weight:750;color:#1d6b33}#oc-offline:empty{display:none}</style>
 </head>
@@ -1129,7 +1129,7 @@ function info(id) {
 $('#legend').innerHTML = Object.entries(M.legend || {}).map(([k, t]) => `<span><i style="background:${M.colors[k]}"></i>${t}</span>`).join('');
 $('#foot').textContent = M.footer || '';
 const nav = $('#nav');
-const btns = [...(M.groups || []).map(g => [g.id, g.label]), ['__all', U.all]].concat((M.dims || []).length ? [['__dims', U.all_dims]] : []);
+const btns = [['__all', U.all]].concat((M.dims || []).length ? [['__dims', U.all_dims]] : [], (M.groups || []).map(g => [g.id, g.label]));
 for (const [g, t] of btns) { const b = document.createElement('button'); b.dataset.g = g; b.textContent = t; nav.append(b); }
 fill(); info('');
 if (!window.THREE || !THREE.OrbitControls) { $('#msg').textContent = U.no3d; return; }
