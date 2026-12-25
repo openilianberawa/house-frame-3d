@@ -1,5 +1,5 @@
-const C='house-frame-3d-v2';
-const PAGES=["./", "./v1/"];
+const C='house-frame-3d-v3';
+const PAGES=["./", "./v1/", "./v2/"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(PAGES)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',e=>{
