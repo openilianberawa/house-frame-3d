@@ -1,4 +1,4 @@
-const C='offline-3d-v7b-20261226e';
+const C='offline-3d-v7c-20261226e';
 const PAGES=["./", "./v1/", "./v2/", "./v3/", "./v4/", "./v5/", "./v6/", "./id/"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(PAGES)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
